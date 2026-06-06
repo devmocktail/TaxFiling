@@ -1,0 +1,480 @@
+/* ============================================================
+   TaxEase — Global Styles
+   Angular Material 20 theme + design tokens + utilities
+   ============================================================ */
+@use '@angular/material' as mat;
+
+/* ---- Angular Material theme (M3) ---- */
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$green-palette,
+      ),
+      typography: 'Inter, sans-serif',
+      density: 0,
+    )
+  );
+
+  /* Map Material system tokens onto the brand palette */
+  --mat-sys-primary: #2563eb;
+  --mat-sys-tertiary: #10b981;
+}
+
+/* ============================================================
+   Design Tokens
+   ============================================================ */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #3b82f6;
+  --color-secondary: #10b981;
+  --color-secondary-dark: #059669;
+  --color-accent: #f59e0b;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c7e;
+
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --gradient-hero: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #10b981 130%);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --shadow-primary: 0 12px 28px rgba(37, 99, 235, 0.28);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --font-heading: 'Poppins', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --container-max: 1200px;
+  --header-height: 72px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   Base / Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Prevent decorative blobs / animations causing horizontal scroll on mobile. */
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.container-tx {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.section--tint {
+  background: linear-gradient(180deg, #ffffff 0%, var(--color-bg) 100%);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.1);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-tx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.btn-tx:hover {
+  transform: translateY(-3px);
+}
+
+.btn-tx--primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-tx--primary:hover {
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.4);
+}
+
+.btn-tx--accent {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.32);
+}
+
+.btn-tx--outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-tx--outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-tx--ghost {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   Material icon font helper
+   ============================================================ */
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+/* ============================================================
+   Reusable card
+   ============================================================ */
+.card-tx {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+  height: 100%;
+}
+
+.card-tx:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* ============================================================
+   Shared page hero (About / Services / Contact)
+   ============================================================ */
+.page-hero {
+  background: var(--gradient-hero);
+  color: #fff;
+  text-align: center;
+  padding-block: clamp(3rem, 7vw, 5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero__inner {
+  position: relative;
+  max-width: 760px;
+}
+
+.page-hero__eyebrow {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.page-hero__title {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-hero__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* ============================================================
+   Shared CTA band (Home / About / Services)
+   ============================================================ */
+.cta-band {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.cta-band__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-block: 3rem;
+}
+
+.cta-band__inner h2 {
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.35rem;
+}
+
+.cta-band__inner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .cta-band__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cta-band__actions {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes tx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tx-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes tx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-fade-up {
+  animation: tx-fade-up 0.7s ease both;
+}
+
+/* ============================================================
+   Material component tweaks
+   ============================================================ */
+.mat-expansion-panel {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #c3cbd6;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ============================================================
+   Global responsive refinements (mobile)
+   ============================================================ */
+@media (max-width: 600px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .container-tx {
+    padding-inline: 1rem;
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 9vw, 3.5rem);
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.97rem;
+  }
+
+  .btn-tx {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .card-tx:hover {
+    /* Soften hover-lift on touch devices to avoid layout jitter. */
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 430px) {
+  .section-eyebrow {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  /* Stack primary call-to-action buttons full width for easy tapping. */
+  .hero__actions,
+  .cta-band__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero__actions .btn-tx,
+  .cta-band__actions .btn-tx {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

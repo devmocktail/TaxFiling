@@ -1,0 +1,71 @@
+<!-- Page hero -->
+<section class="page-hero">
+  <div class="container-tx page-hero__inner animate-fade-up">
+    <span class="section-eyebrow page-hero__eyebrow">Our Services</span>
+    <h1 class="page-hero__title">Complete Income Tax &amp; Financial Solutions</h1>
+    <p class="page-hero__subtitle">
+      From ITR filing to financial planning and tax-saving advice — everything you
+      need under one trusted roof, with plans starting at just ₹599.
+    </p>
+  </div>
+</section>
+
+<!-- Services grid -->
+<section class="section">
+  <div class="container-tx">
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <article class="card-tx service-card" [attr.data-accent]="service.accent">
+          <div class="service-card__icon">
+            <span class="material-symbols-rounded">{{ service.icon }}</span>
+          </div>
+          <h3 class="service-card__title">{{ service.title }}</h3>
+          <p class="service-card__text">{{ service.description }}</p>
+          <a routerLink="/contact" class="service-card__btn">
+            Learn More
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section section--tint">
+  <div class="container-tx">
+    <div class="section-head">
+      <span class="section-eyebrow">How It Works</span>
+      <h2 class="section-title">Filing Made Simple in 4 Steps</h2>
+      <p class="section-subtitle">
+        A smooth, fully digital experience from start to finish.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      @for (item of process; track item.step) {
+        <div class="process-card">
+          <span class="process-card__step">{{ item.step }}</span>
+          <div class="process-card__icon">
+            <span class="material-symbols-rounded">{{ item.icon }}</span>
+          </div>
+          <h3 class="process-card__title">{{ item.title }}</h3>
+          <p class="process-card__text">{{ item.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container-tx cta-band__inner">
+    <div>
+      <h2>Not sure which service you need?</h2>
+      <p>Talk to our experts for a free, no-obligation consultation.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn-tx btn-tx--accent" routerLink="/contact">Get Free Consultation</a>
+    </div>
+  </div>
+</section>

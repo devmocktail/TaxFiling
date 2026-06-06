@@ -1,0 +1,210 @@
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__blob hero__blob--1"></span>
+    <span class="hero__blob hero__blob--2"></span>
+  </div>
+
+  <div class="container-tx hero__inner">
+    <div class="hero__content animate-fade-up">
+      <span class="hero__badge">
+        <span class="material-symbols-rounded" aria-hidden="true">verified</span>
+        Trusted by 50+ happy clients
+      </span>
+
+      <h1 class="hero__title">
+        File Your Income Tax <span class="text-gradient">Returns Easily</span>
+      </h1>
+
+      <p class="hero__subtitle">{{ company.tagline }}</p>
+
+      <div class="hero__actions">
+        <a class="btn-tx btn-tx--primary" routerLink="/contact">
+          Get Started
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a class="btn-tx btn-tx--ghost" routerLink="/contact">
+          <span class="material-symbols-rounded" aria-hidden="true">call</span>
+          Contact Us
+        </a>
+      </div>
+
+      <ul class="hero__trust">
+        <li><span class="material-symbols-rounded" aria-hidden="true">lock</span> 256-bit Secure</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">bolt</span> 24-hour Filing</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">payments</span> Plans ₹599–₹1,199</li>
+      </ul>
+    </div>
+
+    <div class="hero__card-wrap animate-fade-up">
+      <figure class="hero__quote">
+        <span class="hero__quote-mark material-symbols-rounded" aria-hidden="true">format_quote</span>
+        <blockquote class="hero__quote-text">
+          Avoid penalties when you file your taxes correctly.
+        </blockquote>
+        <figcaption class="hero__quote-author">
+          <span class="hero__quote-icon material-symbols-rounded" aria-hidden="true">verified</span>
+          The TaxEase Promise
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section class="stats">
+  <div class="container-tx stats__grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stats__item">
+        <div class="stats__value">{{ stat.value }}</div>
+        <div class="stats__label">{{ stat.label }}</div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES
+     ============================================================ -->
+<section class="section" id="features">
+  <div class="container-tx">
+    <div class="section-head">
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="section-title">Complete Tax &amp; Compliance Solutions</h2>
+      <p class="section-subtitle">
+        Everything you need to file, save and stay compliant — handled by experts.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <article class="card-tx feature-card">
+          <div class="feature-card__icon">
+            <span class="material-symbols-rounded">{{ feature.icon }}</span>
+          </div>
+          <h3 class="feature-card__title">{{ feature.title }}</h3>
+          <p class="feature-card__text">{{ feature.description }}</p>
+          <a routerLink="/services" class="feature-card__link">
+            Learn more
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section class="section section--tint" id="why-us">
+  <div class="container-tx why">
+    <div class="why__intro">
+      <span class="section-eyebrow">Why Choose Us</span>
+      <h2 class="section-title">The Smartest Way to File Your Taxes</h2>
+      <p class="section-subtitle">
+        We combine expert knowledge with modern technology to make tax filing
+        effortless, secure and affordable for everyone.
+      </p>
+      <a class="btn-tx btn-tx--primary why__cta" routerLink="/about">
+        More About Us
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="why__grid">
+      @for (benefit of benefits; track benefit.title) {
+        <div class="why-card">
+          <div class="why-card__icon">
+            <span class="material-symbols-rounded">{{ benefit.icon }}</span>
+          </div>
+          <div>
+            <h3 class="why-card__title">{{ benefit.title }}</h3>
+            <p class="why-card__text">{{ benefit.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section" id="testimonials">
+  <div class="container-tx">
+    <div class="section-head">
+      <span class="section-eyebrow">Testimonials</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">
+        Join thousands of happy taxpayers who trust TaxEase every year.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (review of testimonials; track review.name) {
+        <figure class="card-tx testimonial-card">
+          <div class="testimonial-card__stars" aria-label="{{ review.rating }} out of 5 stars">
+            @for (star of stars(review.rating); track $index) {
+              <span class="material-symbols-rounded">star</span>
+            }
+          </div>
+          <blockquote class="testimonial-card__quote">“{{ review.quote }}”</blockquote>
+          <figcaption class="testimonial-card__author">
+            <span class="testimonial-card__avatar">{{ review.initials }}</span>
+            <span>
+              <strong>{{ review.name }}</strong>
+              <small>{{ review.role }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section section--tint" id="faq">
+  <div class="container-tx faq">
+    <div class="section-head">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">
+        Quick answers to the questions we hear most often.
+      </p>
+    </div>
+
+    <mat-accordion class="faq__accordion">
+      @for (faq of faqs; track faq.question) {
+        <mat-expansion-panel class="faq__panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ faq.question }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p class="faq__answer">{{ faq.answer }}</p>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="cta-band">
+  <div class="container-tx cta-band__inner">
+    <div>
+      <h2>Ready to file your taxes the easy way?</h2>
+      <p>Get started in minutes — our experts handle the rest.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn-tx btn-tx--accent" routerLink="/contact">Get Started Today</a>
+      <a class="btn-tx btn-tx--outline" routerLink="/services">View Services</a>
+    </div>
+  </div>
+</section>

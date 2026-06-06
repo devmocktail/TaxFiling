@@ -1,0 +1,148 @@
+<!-- Page hero -->
+<section class="page-hero">
+  <div class="container-tx page-hero__inner animate-fade-up">
+    <span class="section-eyebrow page-hero__eyebrow">Contact Us</span>
+    <h1 class="page-hero__title">Let’s Talk About Your Taxes</h1>
+    <p class="page-hero__subtitle">
+      Have a question or ready to file? Reach out and our experts will get back to
+      you within one business day.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-tx contact">
+    <!-- Left: info -->
+    <aside class="contact__info">
+      <span class="section-eyebrow">Get In Touch</span>
+      <h2 class="section-title contact__info-title">We’d Love to Hear From You</h2>
+      <p class="contact__info-text">
+        Whether you need help filing your return, registering a business, or just
+        want expert advice — we’re here for you.
+      </p>
+
+      <ul class="contact__cards">
+        @for (item of contactInfo; track item.title) {
+          <li class="contact__card">
+            <span class="contact__card-icon material-symbols-rounded">{{ item.icon }}</span>
+            <div>
+              <strong>{{ item.title }}</strong>
+              @if (item.href) {
+                <a [href]="item.href">{{ item.value }}</a>
+              } @else {
+                <span>{{ item.value }}</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+
+      <div class="contact__hours">
+        <span class="material-symbols-rounded">schedule</span>
+        <div>
+          <strong>Working Hours</strong>
+          <span>Mon – Sat: 9:00 AM – 8:00 PM • Sunday: Closed</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right: form -->
+    <div class="contact__form-wrap card-tx">
+      @if (submitted()) {
+        <!-- Success state -->
+        <div class="contact__success animate-fade-up">
+          <span class="contact__success-icon material-symbols-rounded">check_circle</span>
+          <h3>Thank you for reaching out!</h3>
+          <p>
+            Your message has been received. One of our tax experts will get back to
+            you within one business day.
+          </p>
+          <button type="button" class="btn-tx btn-tx--primary" (click)="resetSuccess()">
+            Send Another Message
+          </button>
+        </div>
+      } @else {
+        <h3 class="contact__form-title">Send Us a Message</h3>
+        <p class="contact__form-sub">Fill in the form and we’ll be in touch shortly.</p>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" placeholder="e.g. Priya Sharma" />
+            <span matSuffix class="material-symbols-rounded contact__field-icon">person</span>
+            @if (form.controls.fullName.hasError('required')) {
+              <mat-error>Full name is required.</mat-error>
+            }
+            @if (form.controls.fullName.hasError('minlength')) {
+              <mat-error>Name must be at least 3 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="you@example.com" />
+            <span matSuffix class="material-symbols-rounded contact__field-icon">mail</span>
+            @if (form.controls.email.hasError('required')) {
+              <mat-error>Email is required.</mat-error>
+            }
+            @if (form.controls.email.hasError('email')) {
+              <mat-error>Please enter a valid email address.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Mobile Number</mat-label>
+            <span matTextPrefix>+91&nbsp;</span>
+            <input
+              matInput
+              type="tel"
+              maxlength="10"
+              formControlName="mobile"
+              placeholder="9876543210"
+            />
+            <span matSuffix class="material-symbols-rounded contact__field-icon">call</span>
+            @if (form.controls.mobile.hasError('required')) {
+              <mat-error>Mobile number is required.</mat-error>
+            }
+            @if (form.controls.mobile.hasError('pattern')) {
+              <mat-error>Enter a valid 10-digit mobile number.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Service Required</mat-label>
+            <mat-select formControlName="service">
+              @for (option of serviceOptions; track option) {
+                <mat-option [value]="option">{{ option }}</mat-option>
+              }
+            </mat-select>
+            @if (form.controls.service.hasError('required')) {
+              <mat-error>Please select a service.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="contact__message">
+            <mat-label>Message</mat-label>
+            <textarea
+              matInput
+              rows="4"
+              formControlName="message"
+              placeholder="Tell us how we can help…"
+            ></textarea>
+            @if (form.controls.message.hasError('required')) {
+              <mat-error>Message is required.</mat-error>
+            }
+            @if (form.controls.message.hasError('minlength')) {
+              <mat-error>Message must be at least 10 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <button type="submit" class="btn-tx btn-tx--primary contact__submit">
+            Send Message
+            <span class="material-symbols-rounded" aria-hidden="true">send</span>
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

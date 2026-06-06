@@ -1,0 +1,17 @@
+# Netlify configuration for the TaxEase Angular 20 site.
+
+[build]
+  command = "npm run build"
+  # Angular's application builder emits the browser bundle here.
+  publish = "dist/taxease/browser"
+
+[build.environment]
+  # Angular 20 requires Node 20.19+, 22.12+, or 24+. Pin a supported LTS.
+  NODE_VERSION = "22"
+
+# SPA fallback: let the Angular router handle all client-side routes
+# (so deep links like /about, /services, /contact don't 404 on refresh).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

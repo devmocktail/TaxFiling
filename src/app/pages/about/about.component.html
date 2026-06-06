@@ -1,0 +1,140 @@
+<!-- Page hero -->
+<section class="page-hero">
+  <div class="container-tx page-hero__inner animate-fade-up">
+    <span class="section-eyebrow page-hero__eyebrow">About TaxEase</span>
+    <h1 class="page-hero__title">Making Tax Filing Effortless Since 2022</h1>
+    <p class="page-hero__subtitle">
+      We are a growing startup of passionate tax experts on a mission to make
+      income tax filing simple, affordable and stress-free for every Indian.
+    </p>
+  </div>
+</section>
+
+<!-- Introduction -->
+<section class="section">
+  <div class="container-tx intro">
+    <div class="intro__media">
+      <div class="intro__card intro__card--main">
+        <span class="material-symbols-rounded">groups</span>
+        <strong>Expert-led team</strong>
+        <small>Qualified CAs &amp; tax specialists</small>
+      </div>
+      <div class="intro__card intro__card--float">
+        <span class="material-symbols-rounded">trending_up</span>
+        <div>
+          <strong>98%</strong>
+          <small>On-time filing rate</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro__content">
+      <span class="section-eyebrow">Who We Are</span>
+      <h2 class="section-title intro__title">
+        Your Trusted Partner in Tax &amp; Compliance
+      </h2>
+      <p>
+        Founded in 2022, <strong>TaxEase</strong> began with a simple goal: to take
+        the confusion and stress out of tax filing. In just four years, our startup
+        has grown into a trusted income tax service for over <strong>50+ happy
+        clients</strong> across India.
+      </p>
+      <p>
+        We blend genuine professional expertise with a personal, friendly approach,
+        so whether you are a salaried professional or a freelancer, you get accurate
+        filings, maximum savings and real peace of mind — every single year.
+      </p>
+      <a class="btn-tx btn-tx--primary" routerLink="/contact">
+        Work With Us
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="about-stats">
+  <div class="container-tx about-stats__grid">
+    @for (stat of stats; track stat.label) {
+      <div class="about-stats__item">
+        <div class="about-stats__value">{{ stat.value }}</div>
+        <div class="about-stats__label">{{ stat.label }}</div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section section--tint">
+  <div class="container-tx mv-grid">
+    @for (value of values; track value.title) {
+      <article class="card-tx mv-card">
+        <div class="mv-card__icon">
+          <span class="material-symbols-rounded">{{ value.icon }}</span>
+        </div>
+        <h3 class="mv-card__title">{{ value.title }}</h3>
+        <p class="mv-card__text">{{ value.text }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- Core values -->
+<section class="section">
+  <div class="container-tx">
+    <div class="section-head">
+      <span class="section-eyebrow">Our Values</span>
+      <h2 class="section-title">What We Stand For</h2>
+      <p class="section-subtitle">
+        The principles that guide everything we do for our clients.
+      </p>
+    </div>
+
+    <div class="principles-grid">
+      @for (item of principles; track item.title) {
+        <div class="principle-card">
+          <div class="principle-card__icon">
+            <span class="material-symbols-rounded">{{ item.icon }}</span>
+          </div>
+          <h3 class="principle-card__title">{{ item.title }}</h3>
+          <p class="principle-card__text">{{ item.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section section--tint">
+  <div class="container-tx">
+    <div class="section-head">
+      <span class="section-eyebrow">Meet The Team</span>
+      <h2 class="section-title">The Experts Behind TaxEase</h2>
+      <p class="section-subtitle">
+        Dedicated professionals committed to your financial success.
+      </p>
+    </div>
+
+    <div class="team-grid">
+      @for (member of team; track member.name) {
+        <article class="card-tx team-card">
+          <div class="team-card__avatar">{{ member.initials }}</div>
+          <h3 class="team-card__name">{{ member.name }}</h3>
+          <p class="team-card__role">{{ member.role }}</p>
+          <p class="team-card__bio">{{ member.bio }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container-tx cta-band__inner">
+    <div>
+      <h2>Let’s simplify your taxes together</h2>
+      <p>Talk to our experts and experience filing the easy way.</p>
+    </div>
+    <a class="btn-tx btn-tx--accent" routerLink="/contact">Contact Us</a>
+  </div>
+</section>
