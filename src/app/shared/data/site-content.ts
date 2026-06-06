@@ -12,15 +12,21 @@ import {
 export const COMPANY = {
   name: 'TaxEase',
   tagline: 'Fast, Secure and Affordable Tax Filing Services',
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  email: 'support@taxease.in',
-  emailHref: 'mailto:support@taxease.in',
-  address: '4th Floor, Fintech Tower, MG Road, Bengaluru 560001',
-  whatsappNumber: '919876543210',
+  phone: '+91 98434 52217',
+  phoneHref: 'tel:+919843452217',
+  email: 'mercymatilda268@gmail.com',
+  emailHref: 'mailto:mercymatilda268@gmail.com',
+  whatsappNumber: '919843452217',
   whatsappMessage:
-    'Hello, I would like to know more about your Income Tax Filing Services.',
+    'Hello, I would like to file my Income Tax Returns with TaxEase. Please help me get started.',
+  /** Flat price (in ₹) charged for every service. */
+  price: '₹1,199',
 } as const;
+
+/** Pre-built WhatsApp chat deep link with the enquiry message. */
+export const WHATSAPP_LINK = `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
+  COMPANY.whatsappMessage,
+)}`;
 
 /** Home page "Features" grid — the services we currently provide. */
 export const FEATURES: FeatureItem[] = [
@@ -80,7 +86,7 @@ export const BENEFITS: BenefitItem[] = [
     icon: 'payments',
     title: 'Affordable Pricing',
     description:
-      'Transparent, flat-fee packages with no hidden charges — starting at just ₹599.',
+      'One simple flat fee of ₹1,199 for every service — no hidden charges, ever.',
   },
   {
     icon: 'schedule',
@@ -191,7 +197,7 @@ export const FAQS: Faq[] = [
   {
     question: 'How much does it cost to file with TaxEase?',
     answer:
-      'Our plans start at just ₹599 and go up to ₹1,199 depending on the complexity of your return. Pricing is flat and transparent — you will always know the cost upfront with no hidden charges.',
+      'We charge one simple flat fee of ₹1,199 for every service — ITR filing, IT registration, tax consultation, financial planning or tax-saving advice. No hidden charges, and you always know the cost upfront.',
   },
   {
     question: 'Can you help me save more tax?',

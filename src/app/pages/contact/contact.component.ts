@@ -9,7 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 
-import { COMPANY, SERVICES } from '../../shared/data/site-content';
+import { COMPANY, SERVICES, WHATSAPP_LINK } from '../../shared/data/site-content';
 import { ContactSubmission } from '../../shared/models/site.models';
 
 @Component({
@@ -29,6 +29,7 @@ export class ContactComponent {
   private readonly fb = inject(FormBuilder);
 
   protected readonly company = COMPANY;
+  protected readonly whatsappLink = WHATSAPP_LINK;
   protected readonly serviceOptions = SERVICES.map((s) => s.title);
 
   /** Whether the success confirmation should be shown. */
@@ -60,10 +61,10 @@ export class ContactComponent {
       href: COMPANY.emailHref,
     },
     {
-      icon: 'location_on',
-      title: 'Visit Us',
-      value: COMPANY.address,
-      href: null,
+      icon: 'chat',
+      title: 'WhatsApp',
+      value: 'Chat with us to file your taxes',
+      href: WHATSAPP_LINK,
     },
   ];
 

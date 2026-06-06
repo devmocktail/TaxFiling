@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { COMPANY, SERVICES } from '../../data/site-content';
+import { COMPANY, SERVICES, WHATSAPP_LINK } from '../../data/site-content';
 
 @Component({
   selector: 'app-footer',
@@ -12,6 +12,7 @@ import { COMPANY, SERVICES } from '../../data/site-content';
 })
 export class FooterComponent {
   protected readonly company = COMPANY;
+  protected readonly whatsappLink = WHATSAPP_LINK;
   protected readonly year = 2026;
 
   protected readonly quickLinks = [

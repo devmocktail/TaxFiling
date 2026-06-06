@@ -17,9 +17,24 @@
       <span class="section-eyebrow">Get In Touch</span>
       <h2 class="section-title contact__info-title">We’d Love to Hear From You</h2>
       <p class="contact__info-text">
-        Whether you need help filing your return, registering a business, or just
-        want expert advice — we’re here for you.
+        Whether you need help filing your return, IT registration, or just want
+        expert tax-saving advice — we’re here for you.
       </p>
+
+      <a class="contact__whatsapp" [href]="whatsappLink" target="_blank" rel="noopener">
+        <span class="contact__whatsapp-icon">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path
+              d="M16.004 0h-.008C7.174 0 .002 7.173.002 16c0 3.49 1.124 6.726 3.034 9.355L1.05 31.36l6.21-1.985A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.827 32 16S24.83 0 16.004 0Zm9.318 22.594c-.387 1.09-1.92 1.996-3.144 2.26-.836.178-1.927.32-5.6-1.203-4.7-1.948-7.726-6.724-7.962-7.035-.226-.31-1.9-2.53-1.9-4.826 0-2.296 1.166-3.424 1.636-3.903.387-.394.99-.574 1.567-.574.187 0 .355.01.507.017.45.02.676.046.973.756.387.91 1.31 3.206 1.42 3.44.113.234.226.55.07.86-.146.32-.275.46-.51.74-.234.28-.456.494-.69.795-.214.262-.456.543-.187 1.012.27.46 1.197 1.97 2.563 3.188 1.764 1.572 3.218 2.06 3.74 2.276.387.16.85.123 1.133-.187.36-.4.806-1.063 1.26-1.717.32-.467.726-.525 1.152-.367.434.146 2.74 1.293 3.21 1.527.47.234.78.348.894.543.113.196.113 1.124-.273 2.214Z"
+            />
+          </svg>
+        </span>
+        <span class="contact__whatsapp-text">
+          <strong>Want to file your taxes?</strong>
+          <span>Message us on WhatsApp and we’ll get you started right away.</span>
+        </span>
+        <span class="material-symbols-rounded contact__whatsapp-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
 
       <ul class="contact__cards">
         @for (item of contactInfo; track item.title) {
@@ -27,11 +42,7 @@
             <span class="contact__card-icon material-symbols-rounded">{{ item.icon }}</span>
             <div>
               <strong>{{ item.title }}</strong>
-              @if (item.href) {
-                <a [href]="item.href">{{ item.value }}</a>
-              } @else {
-                <span>{{ item.value }}</span>
-              }
+              <a [href]="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
             </div>
           </li>
         }
@@ -141,6 +152,11 @@
             Send Message
             <span class="material-symbols-rounded" aria-hidden="true">send</span>
           </button>
+
+          <p class="contact__form-note">
+            Ready to file now? Reach us directly on
+            <a [href]="whatsappLink" target="_blank" rel="noopener">WhatsApp</a>.
+          </p>
         </form>
       }
     </div>

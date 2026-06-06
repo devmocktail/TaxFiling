@@ -104,6 +104,6 @@ npm run build
 - The contact form **does not** connect to a backend. Submissions are kept in
   component-local signal state (`submissions`) and a success message is shown
   before the form resets — exactly as specified.
-- The WhatsApp button opens `https://wa.me/919876543210` with a pre-filled
+- The WhatsApp button opens `https://wa.me/919843452217` with a pre-filled
   enquiry message. Update the number/message in
   [`src/app/shared/data/site-content.ts`](src/app/shared/data/site-content.ts).
